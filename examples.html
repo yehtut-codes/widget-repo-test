@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Widget Embedding Examples</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        .example {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .example h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .code {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            margin: 10px 0;
+        }
+        iframe {
+            margin: 10px 0;
+            border: 2px solid #eee;
+            border-radius: 4px;
+        }
+        .controls {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #e8f4f8;
+            border-radius: 4px;
+        }
+        .controls button {
+            margin: 5px;
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .controls button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Widget Embedding Examples</h1>
+    <p>This page demonstrates different ways to embed and configure the widget from external websites.</p>
+
+    <div class="example">
+        <h3>Example 1: Basic Widget with URL Parameters</h3>
+        <div class="code">
+&lt;iframe 
+  src="http://localhost:5173/?width=300px&amp;height=200px&amp;title=Hello%20World"
+  width="300" 
+  height="200" 
+  frameborder="0"&gt;
+&lt;/iframe&gt;
+        </div>
+        <iframe 
+            src="http://localhost:5173/?width=300px&height=200px&title=Hello%20World"
+            width="300" 
+            height="200" 
+            frameborder="0">
+        </iframe>
+    </div>
+
+    <div class="example">
+        <h3>Example 2: Styled Widget (Red Theme)</h3>
+        <div class="code">
+&lt;iframe 
+  src="http://localhost:5173/?width=400px&amp;height=250px&amp;fontColor=white&amp;backgroundColor=%23dc3545&amp;title=Alert%20Widget&amp;subheading=Important%20Notice"
+  width="400" 
+  height="250" 
+  frameborder="0"&gt;
+&lt;/iframe&gt;
+        </div>
+        <iframe 
+            src="http://localhost:5173/?width=400px&height=250px&fontColor=white&backgroundColor=%23dc3545&title=Alert%20Widget&subheading=Important%20Notice"
+            width="400" 
+            height="250" 
+            frameborder="0">
+        </iframe>
+    </div>
+
+    <div class="example">
+        <h3>Example 3: Minimal Widget (Title Only)</h3>
+        <div class="code">
+&lt;iframe 
+  src="http://localhost:5173/?width=250px&amp;height=80px&amp;showSubheading=false&amp;showDescription=false&amp;title=Status&amp;fontSize=14px&amp;titleSize=18px&amp;backgroundColor=%23f8f9fa"
+  width="250" 
+  height="80" 
+  frameborder="0"&gt;
+&lt;/iframe&gt;
+        </div>
+        <iframe 
+            src="http://localhost:5173/?width=250px&height=80px&showSubheading=false&showDescription=false&title=Status&fontSize=14px&titleSize=18px&backgroundColor=%23f8f9fa"
+            width="250" 
+            height="80" 
+            frameborder="0">
+        </iframe>
+    </div>
+
+    <div class="example">
+        <h3>Example 4: Dynamic Configuration with PostMessage</h3>
+        <div class="code">
+&lt;iframe 
+  id="dynamic-widget"
+  src="http://localhost:5173/?width=350px&amp;height=300px"
+  width="350" 
+  height="300" 
+  frameborder="0"&gt;
+&lt;/iframe&gt;
+
+&lt;script&gt;
+function updateWidget(config) {
+    const widget = document.getElementById('dynamic-widget');
+    widget.contentWindow.postMessage({
+        type: 'WIDGET_CONFIG',
+        config: config
+    }, '*');
+}
+&lt;/script&gt;
+        </div>
+        
+        <iframe 
+            id="dynamic-widget"
+            src="http://localhost:5173/?width=350px&height=300px"
+            width="350" 
+            height="300" 
+            frameborder="0">
+        </iframe>
+        
+        <div class="controls">
+            <strong>Dynamic Controls:</strong><br>
+            <button onclick="updateWidget({backgroundColor: '#007bff', fontColor: 'white', title: 'Blue Theme'})">
+                Blue Theme
+            </button>
+            <button onclick="updateWidget({backgroundColor: '#28a745', fontColor: 'white', title: 'Green Theme'})">
+                Green Theme
+            </button>
+            <button onclick="updateWidget({backgroundColor: '#ffc107', fontColor: 'black', title: 'Yellow Theme'})">
+                Yellow Theme
+            </button>
+            <button onclick="updateWidget({showSubheading: false, showDescription: false, title: 'Minimal'})">
+                Minimal Mode
+            </button>
+            <button onclick="updateWidget({showSubheading: true, showDescription: true, title: 'Full Widget', subheading: 'Complete View', description: 'All elements visible'})">
+                Full Mode
+            </button>
+        </div>
+    </div>
+
+    <div class="example">
+        <h3>Example 5: Large Widget with Custom Content</h3>
+        <div class="code">
+&lt;iframe 
+  src="http://localhost:5173/?width=500px&amp;height=400px&amp;title=Analytics%20Dashboard&amp;subheading=Monthly%20Report&amp;description=View%20your%20latest%20performance%20metrics%20and%20insights&amp;backgroundColor=%23f8f9fa&amp;borderRadius=12px&amp;padding=24px"
+  width="500" 
+  height="400" 
+  frameborder="0"&gt;
+&lt;/iframe&gt;
+        </div>
+        <iframe 
+            src="http://localhost:5173/?width=500px&height=400px&title=Analytics%20Dashboard&subheading=Monthly%20Report&description=View%20your%20latest%20performance%20metrics%20and%20insights&backgroundColor=%23f8f9fa&borderRadius=12px&padding=24px"
+            width="500" 
+            height="400" 
+            frameborder="0">
+        </iframe>
+    </div>
+
+    <script>
+        function updateWidget(config) {
+            const widget = document.getElementById('dynamic-widget');
+            if (widget && widget.contentWindow) {
+                widget.contentWindow.postMessage({
+                    type: 'WIDGET_CONFIG',
+                    config: config
+                }, '*');
+            }
+        }
+
+        // Listen for widget ready messages
+        window.addEventListener('message', function(event) {
+            if (event.data && event.data.type === 'WIDGET_READY') {
+                console.log('Widget is ready for configuration');
+            }
+        });
+    </script>
+</body>
+</html>

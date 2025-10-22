@@ -1,0 +1,25 @@
+#root {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+.widget {
+  display: block;
+  box-sizing: border-box;
+}
+
+/* Reset any default margins and paddings */
+.widget h1,
+.widget h2,
+.widget p {
+  margin: 0;
+  padding: 0;
+}
+
+/* Ensure the widget is responsive */
+@media (max-width: 768px) {
+  .widget {
+    max-width: 100%;
+  }
+}
