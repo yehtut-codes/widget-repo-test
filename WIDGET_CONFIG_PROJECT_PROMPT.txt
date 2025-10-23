@@ -1,0 +1,261 @@
+Create a comprehensive Widget Configuration Management System with the following requirements:
+
+PROJECT NAME: "widget-config-dashboard"
+
+CORE FEATURES:
+1. **Admin Dashboard**
+   - Modern React/Next.js interface
+   - Widget preview in real-time
+   - Drag-and-drop configuration builder
+   - Color picker, font selector, size controls
+   - Template gallery with pre-built designs
+
+2. **Configuration Management**
+   - CRUD operations for widget configurations
+   - Save/load configuration presets
+   - Export configurations as iframe codes
+   - Bulk configuration management
+   - Configuration versioning/history
+
+3. **Database Schema**
+   - Organizations/Clients table
+   - Widget Configurations table
+   - Templates table
+   - Usage Analytics table
+   - User Management table
+
+4. **API Endpoints**
+   - POST /api/configurations - Create new widget config
+   - GET /api/configurations/:id - Get specific config
+   - PUT /api/configurations/:id - Update config
+   - DELETE /api/configurations/:id - Delete config
+   - GET /api/templates - Get available templates
+   - GET /api/analytics/:configId - Get usage stats
+
+5. **Code Generation**
+   - Generate iframe embed codes
+   - Generate JavaScript snippet codes
+   - Generate WordPress shortcodes
+   - Generate HTML embed codes
+   - URL parameter builder
+
+6. **User Interface Components**
+   - Live widget preview panel
+   - Configuration form with sections:
+     * Dimensions (width, height, padding)
+     * Colors (background, text, borders)
+     * Typography (fonts, sizes)
+     * Content (title, subtitle, description)
+     * Visibility toggles
+     * Styling options (border radius, shadows)
+   - Template selector
+   - Code export modal
+   - Analytics dashboard
+
+7. **Multi-tenant Features**
+   - Organization management
+   - User roles (Admin, Editor, Viewer)
+   - Per-organization widget limits
+   - Custom branding per organization
+   - API key management
+
+8. **Analytics & Monitoring**
+   - Widget view counts
+   - Configuration usage statistics
+   - Popular templates tracking
+   - Error monitoring
+   - Performance metrics
+
+9. **Integration Features**
+   - REST API for external systems
+   - Webhook notifications
+   - CSV/JSON export/import
+   - Integration with the deployed widget URL: https://eclectic-kheer-44132a.netlify.app
+
+10. **Technical Stack**
+    - Frontend: Next.js 14 with TypeScript
+    - Database: PostgreSQL with Prisma ORM
+    - Authentication: NextAuth.js
+    - Styling: Tailwind CSS + Shadcn/ui
+    - Deployment: Vercel
+    - Real-time: Socket.io for live preview
+
+11. **Security Features**
+    - JWT authentication
+    - API rate limiting
+    - Input validation and sanitization
+    - CORS configuration
+    - Environment variable management
+
+12. **Widget Integration**
+    - Real-time preview using: https://eclectic-kheer-44132a.netlify.app
+    - Automatic URL generation with parameters
+    - PostMessage API integration for dynamic updates
+    - Embed code testing and validation
+
+ADDITIONAL REQUIREMENTS:
+- Responsive design for mobile/desktop
+- Dark/light theme support
+- Export configurations as JSON
+- Import configurations from JSON
+- Template marketplace
+- Widget performance analytics
+- A/B testing capabilities
+- Custom CSS injection support
+- Widget gallery/showcase
+- Usage documentation generator
+
+The system should integrate with the existing deployed widget at https://eclectic-kheer-44132a.netlify.app and provide a complete configuration management solution for non-technical users.
+
+SPECIFIC USER FLOWS:
+1. User logs in to dashboard
+2. Creates new widget configuration using visual builder
+3. Sees live preview of widget as they configure
+4. Exports embed code for their website
+5. Views analytics on widget performance
+6. Manages multiple widget configurations
+7. Creates templates for reuse
+8. Shares configurations with team members
+
+PROJECT STRUCTURE:
+widget-config-dashboard/
+├── app/
+│   ├── dashboard/
+│   │   ├── page.tsx
+│   │   ├── configurations/
+│   │   │   ├── page.tsx
+│   │   │   ├── create/page.tsx
+│   │   │   └── [id]/page.tsx
+│   │   ├── templates/
+│   │   │   ├── page.tsx
+│   │   │   └── create/page.tsx
+│   │   ├── analytics/page.tsx
+│   │   └── organizations/page.tsx
+│   ├── api/
+│   │   ├── configurations/
+│   │   ├── templates/
+│   │   ├── analytics/
+│   │   └── auth/
+│   └── layout.tsx
+├── components/
+│   ├── ui/ (shadcn/ui components)
+│   ├── ConfigurationForm/
+│   │   ├── DimensionsPanel.tsx
+│   │   ├── ColorsPanel.tsx
+│   │   ├── TypographyPanel.tsx
+│   │   ├── ContentPanel.tsx
+│   │   └── VisibilityPanel.tsx
+│   ├── WidgetPreview/
+│   │   ├── PreviewFrame.tsx
+│   │   └── PreviewControls.tsx
+│   ├── CodeGenerator/
+│   │   ├── IframeCode.tsx
+│   │   ├── JavaScriptCode.tsx
+│   │   └── WordPressCode.tsx
+│   ├── TemplateGallery/
+│   │   ├── TemplateCard.tsx
+│   │   └── TemplateFilters.tsx
+│   └── Dashboard/
+│       ├── Sidebar.tsx
+│       ├── Header.tsx
+│       └── StatsCards.tsx
+├── lib/
+│   ├── prisma.ts
+│   ├── auth.ts
+│   ├── utils.ts
+│   └── widget-generator.ts
+├── prisma/
+│   ├── schema.prisma
+│   └── migrations/
+├── public/
+├── styles/
+├── types/
+└── middleware.ts
+
+DATABASE SCHEMA (Prisma):
+```prisma
+model Organization {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  users       User[]
+  widgets     Widget[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model User {
+  id             String       @id @default(cuid())
+  email          String       @unique
+  name           String?
+  role           Role         @default(VIEWER)
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  widgets        Widget[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model Widget {
+  id             String       @id @default(cuid())
+  name           String
+  configuration  Json
+  template       Template?    @relation(fields: [templateId], references: [id])
+  templateId     String?
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  createdBy      String
+  user           User         @relation(fields: [createdBy], references: [id])
+  analytics      Analytics[]
+  isPublished    Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model Template {
+  id            String   @id @default(cuid())
+  name          String
+  description   String?
+  configuration Json
+  category      String
+  isPublic      Boolean  @default(false)
+  widgets       Widget[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Analytics {
+  id        String   @id @default(cuid())
+  widgetId  String
+  widget    Widget   @relation(fields: [widgetId], references: [id])
+  views     Int      @default(0)
+  date      DateTime @default(now())
+  country   String?
+  referrer  String?
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+```
+
+KEY COMPONENTS TO BUILD:
+1. Dashboard Layout with sidebar navigation
+2. Configuration Builder with live preview
+3. Template Gallery with categories
+4. Analytics Charts and Reports
+5. User Management Interface
+6. Widget Gallery/Showcase
+7. Code Export Modal with multiple formats
+8. Real-time Widget Preview using iframe
+9. Drag-and-drop Template Builder
+10. Organization Settings Panel
+
+INTEGRATION POINTS:
+- Widget URL: https://eclectic-kheer-44132a.netlify.app
+- PostMessage API for real-time preview updates
+- URL parameter generation for embed codes
+- Analytics tracking via API calls
+- Template system for quick widget creation

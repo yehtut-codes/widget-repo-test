@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Widget Examples - Deployed on Netlify</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .example {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .example h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .code {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            margin: 10px 0;
+            border-left: 4px solid #007bff;
+        }
+        iframe {
+            margin: 10px 0;
+            border: 2px solid #eee;
+            border-radius: 4px;
+            display: block;
+        }
+        .controls {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #e8f4f8;
+            border-radius: 4px;
+        }
+        .controls button {
+            margin: 5px;
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .controls button:hover {
+            background-color: #0056b3;
+        }
+        .deploy-info {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .deploy-info h4 {
+            margin-top: 0;
+        }
+        .url {
+            font-family: monospace;
+            background-color: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #0066cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Live Widget Examples - Deployed on Netlify</h1>
+        
+        <div class="deploy-info">
+            <h4>✅ Successfully Deployed!</h4>
+            <p><strong>Live Widget URL:</strong> <span class="url">https://eclectic-kheer-44132a.netlify.app</span></p>
+            <p><strong>Deployment Platform:</strong> Netlify</p>
+            <p><strong>Status:</strong> Production Ready</p>
+        </div>
+
+        <p>These examples show the live, deployed widget being embedded and configured from this external website.</p>
+
+        <div class="example">
+            <h3>🎯 Example 1: Basic Embedded Widget</h3>
+            <div class="code">
+&lt;iframe 
+  src="https://eclectic-kheer-44132a.netlify.app/?width=300px&amp;height=200px&amp;title=Hello%20World"
+  width="300" 
+  height="200" 
+  frameborder="0"&gt;
+&lt;/iframe&gt;
+            </div>
+            <iframe 
+                src="https://eclectic-kheer-44132a.netlify.app/?width=300px&height=200px&title=Hello%20World"
+                width="300" 
+                height="200" 
+                frameborder="0">
+            </iframe>
+        </div>
+
+        <div class="example">
+            <h3>🔴 Example 2: Red Alert Widget</h3>
+            <div class="code">
+&lt;iframe 
+  src="https://eclectic-kheer-44132a.netlify.app/?width=400px&amp;height=250px&amp;fontColor=white&amp;backgroundColor=%23dc3545&amp;title=Alert%20Widget&amp;subheading=Important%20Notice&amp;description=This%20is%20a%20critical%20alert%20message"
+  width="400" 
+  height="250" 
+  frameborder="0"&gt;
+&lt;/iframe&gt;
+            </div>
+            <iframe 
+                src="https://eclectic-kheer-44132a.netlify.app/?width=400px&height=250px&fontColor=white&backgroundColor=%23dc3545&title=Alert%20Widget&subheading=Important%20Notice&description=This%20is%20a%20critical%20alert%20message"
+                width="400" 
+                height="250" 
+                frameborder="0">
+            </iframe>
+        </div>
+
+        <div class="example">
+            <h3>💡 Example 3: Minimal Status Widget</h3>
+            <div class="code">
+&lt;iframe 
+  src="https://eclectic-kheer-44132a.netlify.app/?width=250px&amp;height=80px&amp;showSubheading=false&amp;showDescription=false&amp;title=Status:%20Online&amp;fontSize=14px&amp;titleSize=18px&amp;backgroundColor=%23f8f9fa&amp;fontColor=%2328a745"
+  width="250" 
+  height="80" 
+  frameborder="0"&gt;
+&lt;/iframe&gt;
+            </div>
+            <iframe 
+                src="https://eclectic-kheer-44132a.netlify.app/?width=250px&height=80px&showSubheading=false&showDescription=false&title=Status:%20Online&fontSize=14px&titleSize=18px&backgroundColor=%23f8f9fa&fontColor=%23028a745"
+                width="250" 
+                height="80" 
+                frameborder="0">
+            </iframe>
+        </div>
+
+        <div class="example">
+            <h3>🎨 Example 4: Dynamic Widget with Live Controls</h3>
+            <div class="code">
+&lt;iframe 
+  id="dynamic-widget"
+  src="https://eclectic-kheer-44132a.netlify.app/?width=350px&amp;height=300px"
+  width="350" 
+  height="300" 
+  frameborder="0"&gt;
+&lt;/iframe&gt;
+
+&lt;script&gt;
+function updateWidget(config) {
+    const widget = document.getElementById('dynamic-widget');
+    widget.contentWindow.postMessage({
+        type: 'WIDGET_CONFIG',
+        config: config
+    }, '*');
+}
+&lt;/script&gt;
+            </div>
+            
+            <iframe 
+                id="dynamic-widget"
+                src="https://eclectic-kheer-44132a.netlify.app/?width=350px&height=300px"
+                width="350" 
+                height="300" 
+                frameborder="0">
+            </iframe>
+            
+            <div class="controls">
+                <strong>🎛️ Live Dynamic Controls:</strong><br><br>
+                <button onclick="updateWidget({backgroundColor: '#007bff', fontColor: 'white', title: 'Blue Theme', subheading: 'Professional Look', description: 'Clean and corporate styling'})">
+                    💙 Blue Theme
+                </button>
+                <button onclick="updateWidget({backgroundColor: '#28a745', fontColor: 'white', title: 'Success Widget', subheading: 'All Systems Go', description: 'Everything is working perfectly'})">
+                    💚 Success Theme
+                </button>
+                <button onclick="updateWidget({backgroundColor: '#ffc107', fontColor: 'black', title: 'Warning Alert', subheading: 'Please Note', description: 'Important information to review'})">
+                    💛 Warning Theme
+                </button>
+                <button onclick="updateWidget({backgroundColor: '#6f42c1', fontColor: 'white', title: 'Premium Widget', subheading: 'VIP Access', description: 'Exclusive premium content'})">
+                    💜 Premium Theme
+                </button>
+                <button onclick="updateWidget({showSubheading: false, showDescription: false, title: 'Minimal Mode', backgroundColor: '#f8f9fa', fontColor: '#333'})">
+                    ⚪ Minimal Mode
+                </button>
+                <button onclick="updateWidget({showSubheading: true, showDescription: true, title: 'Full Display', subheading: 'Complete Information', description: 'All elements are now visible in the widget', backgroundColor: '#ffffff', fontColor: '#333'})">
+                    📋 Full Mode
+                </button>
+            </div>
+        </div>
+
+        <div class="example">
+            <h3>📊 Example 5: Large Dashboard Widget</h3>
+            <div class="code">
+&lt;iframe 
+  src="https://eclectic-kheer-44132a.netlify.app/?width=600px&amp;height=400px&amp;title=Analytics%20Dashboard&amp;subheading=Monthly%20Performance&amp;description=Track%20your%20key%20metrics%20and%20performance%20indicators%20for%20this%20month.%20All%20data%20is%20updated%20in%20real-time.&amp;backgroundColor=%23f8f9fa&amp;borderRadius=16px&amp;padding=32px&amp;fontColor=%23495057"
+  width="600" 
+  height="400" 
+  frameborder="0"&gt;
+&lt;/iframe&gt;
+            </div>
+            <iframe 
+                src="https://eclectic-kheer-44132a.netlify.app/?width=600px&height=400px&title=Analytics%20Dashboard&subheading=Monthly%20Performance&description=Track%20your%20key%20metrics%20and%20performance%20indicators%20for%20this%20month.%20All%20data%20is%20updated%20in%20real-time.&backgroundColor=%23f8f9fa&borderRadius=16px&padding=32px&fontColor=%23495057"
+                width="600" 
+                height="400" 
+                frameborder="0">
+            </iframe>
+        </div>
+
+        <div class="example">
+            <h3>🔗 Integration Examples</h3>
+            <p>You can now embed this widget on any website using the live URL:</p>
+            
+            <h4>For WordPress:</h4>
+            <div class="code">
+[iframe src="https://eclectic-kheer-44132a.netlify.app/?width=400px&height=300px&title=My%20Widget" width="400" height="300"]
+            </div>
+
+            <h4>For Shopify:</h4>
+            <div class="code">
+&lt;iframe src="https://eclectic-kheer-44132a.netlify.app/?width=350px&height=250px&title=Store%20Widget" width="350" height="250" frameborder="0"&gt;&lt;/iframe&gt;
+            </div>
+
+            <h4>For Any HTML Website:</h4>
+            <div class="code">
+&lt;iframe 
+  src="https://eclectic-kheer-44132a.netlify.app/?width=500px&height=300px&title=Custom%20Widget&backgroundColor=%23your-color&fontColor=%23your-text-color"
+  width="500" 
+  height="300" 
+  frameborder="0"&gt;
+&lt;/iframe&gt;
+            </div>
+        </div>
+
+        <div class="deploy-info">
+            <h4>🛠️ Next Steps</h4>
+            <ul>
+                <li><strong>Test URL Parameters:</strong> Try modifying the URL parameters in the examples above</li>
+                <li><strong>Custom Domain:</strong> You can set up a custom domain in your Netlify dashboard</li>
+                <li><strong>Auto Deploy:</strong> Connect your GitHub repo for automatic deployments</li>
+                <li><strong>Analytics:</strong> Enable Netlify Analytics to track widget usage</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function updateWidget(config) {
+            const widget = document.getElementById('dynamic-widget');
+            if (widget && widget.contentWindow) {
+                widget.contentWindow.postMessage({
+                    type: 'WIDGET_CONFIG',
+                    config: config
+                }, '*');
+            }
+        }
+
+        // Listen for widget ready messages
+        window.addEventListener('message', function(event) {
+            if (event.data && event.data.type === 'WIDGET_READY') {
+                console.log('Widget is ready for configuration');
+            }
+        });
+    </script>
+</body>
+</html>
